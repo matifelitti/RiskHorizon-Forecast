@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RiskHorizon Forecast | Monte Carlo Simulator</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <h2>Parameters</h2>
+        
+        <div class="input-group">
+          <label>Initial Investment ($)</label>
+          <input type="number" id="initialAmount" value="10000" />
+        </div>
+
+        <div class="input-group">
+          <label>Time Horizon</label>
+          <input type="range" id="years" min="1" max="50" value="10" />
+          <span id="yearsValue">10 years</span>
+        </div>
+
+        <div class="input-group">
+          <label>Expected Return (%)</label>
+          <input type="number" id="expectedReturn" value="7" />
+        </div>
+
+        <div class="input-group">
+          <label>Volatility / Risk (%)</label>
+          <input type="number" id="volatility" value="15" />
+        </div>
+
+        <button id="runBtn" class="primary-btn">Run Simulation</button>
+      </aside>
+
+      <main class="main-content">
+        <h1>RiskHorizon Forecast</h1>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Probabilistic Wealth Projection</p>
+
+        <div class="stats-grid">
+          <div class="card">
+            <h3>P10 (Worst Case)</h3>
+            <p id="p10Value">$0</p>
+          </div>
+          <div class="card highlighted">
+            <h3>P50 (Median)</h3>
+            <p id="p50Value">$0</p>
+          </div>
+          <div class="card">
+            <h3>P90 (Best Case)</h3>
+            <p id="p90Value">$0</p>
+          </div>
+        </div>
+
+        <div class="chart-container" style="position: relative; height: 400px; width: 100%">
+          <canvas id="mainChart"></canvas>
+        </div>
+      </main>
+    </div>
+
+    <script src="engine.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
