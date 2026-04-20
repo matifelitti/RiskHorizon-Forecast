@@ -13,7 +13,6 @@ function runMonteCarlo(initialAmount, years, expectedReturn, volatility, iterati
         let currentBalance = initialAmount;
 
         for (let year = 1; year <= years; year++) {
-            // Calculamos el retorno aleatorio de este año basado en la volatilidad
             const yearlyReturn = normalRandom(expectedReturn, volatility);
             currentBalance *= (1 + yearlyReturn);
             path.push(currentBalance);

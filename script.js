@@ -66,5 +66,5 @@ runBtn.addEventListener('click', () => {
 });
 
 yearsInput.addEventListener('input', () => {
-    yearsValue.textContent = `${yearsInput.value} years`; // Cambiado de 'años' a 'years'
+    yearsValue.textContent = `${yearsInput.value} years`;
 });
